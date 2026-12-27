@@ -14,7 +14,7 @@ body { background: #dad8d3; color: var(--ink); font: 400 16px/1.5 'DM Sans', sys
 #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
 #scene:focus-visible { box-shadow: inset 0 0 0 3px var(--navy); }
 
-header { position: fixed; left: var(--gap); top: var(--gap); display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; max-width: 366px; pointer-events: none; padding: 5px 14px 5px 5px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+header { position: fixed; left: var(--gap); top: var(--gap); display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; max-width: 366px; pointer-events: none; padding: 4px 14px 4px 5px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 header svg { width: 34px; height: 34px; }
 h1 { font-size: 19px; font-weight: 600; line-height: 1.25; }
 #about, #chart, #numbers { display: none; }
@@ -56,15 +56,20 @@ button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 #caption[hidden] { display: none; }
 #wait { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--muted); }
 
-/* a phone held upright: the panel under the tools; UPRIGHT in hlavny.js is the same */
+/* a phone held upright: the heading is beside the tools, the panel of a device under them; UPRIGHT in hlavny.js is the same */
 @media (max-width: 760px) and (min-height: 481px) {
-  header { top: calc(var(--gap) + 52px); max-width: none; }
-  .near header { right: var(--gap); padding: 10px 14px; }
-  #tools { left: var(--gap); justify-content: flex-end; }
+  .near header { top: calc(var(--gap) + 52px); right: var(--gap); max-width: none; padding: 10px 14px; }
+  .near #tools { left: var(--gap); justify-content: flex-end; }
   .near #about { font-size: 14px; line-height: 1.4; margin-top: 4px; }
   .near #chart { height: 118px; margin-top: 6px; }
   #caption { bottom: calc(var(--gap) + 58px); }
 }
+@media (max-width: 430px) { /* the heading and five buttons in one row */
+  body:not(.near) header { column-gap: 8px; padding-right: 10px; }
+  body:not(.near) h1 { font-size: 17px; }
+}
+@media (max-width: 389px) { body:not(.near) #tools { gap: 4px; } body:not(.near) #tools button { min-width: 40px; padding: 0 6px; } }
+@media (max-width: 345px) { body:not(.near) header { grid-template-columns: 34px; padding-right: 5px; } body:not(.near) h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* only the logo */ .near #numbers { gap: 6px 8px; } #numbers dt { font-size: 11.5px; } }
 @media (max-width: 760px), (max-height: 480px) { /* nine names do not fit above the devices of a phone, the pins do; the names are in the row next to a device */
   body:not(.near) #devices button { width: 44px; padding: 0 0 0 3px; gap: 0; justify-content: center; border-radius: 22px; font-size: 0; } /* a triangle looks centred a little to the right */
 }
