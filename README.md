@@ -1,6 +1,6 @@
 # Control laboratory, 3D diorama
 
-The finished page of the IOLab diorama (FEI STU in Bratislava): nine devices of a control laboratory, each plays one simulated run with a chart and subtitles.
+The finished page of the IOLab diorama (FEI STU in Bratislava): thirteen devices of a control laboratory, nine from the online lab and four real ones on the right bench. Each plays one simulated run with a chart and subtitles.
 
 Open it: https://iolab-fei.github.io/diorama/
 
